@@ -8,13 +8,20 @@
     .table-bordered tfoot tr td {
         border-width: 0;
     }
+    #grid_view_checkbox_main:not(:disabled),
+    input[role="grid-view-checkbox-item"]:not(:disabled) {
+        cursor: pointer;
+    }
+    tr[data-grid-view-row-url] {
+        cursor: pointer;
+    }
 </style>
 <div class="card">
     <div class="card-header">
         @if($title)
             <h2 class="card-title">{!! $title !!}</h2>
         @endif
-        <div class="float-right">
+        <div class="float-right float-end">
             @if ($paginator->onFirstPage())
                 {!! trans('grid_view::grid.page-info', [
                     'start' => '<b>1</b>',
@@ -37,10 +44,13 @@
         </div>
     </div>
     <div class="card-body">
+        <div class="table-responsive">
         <table class="table @if($tableBordered) table-bordered @endif @if($tableStriped) table-striped @endif @if($tableHover) table-hover @endif @if($tableSmall) table-sm @endif">
             <thead>
                 <tr>
-                    <th width="5%">#</th>
+                    @if($useSerialColumn)
+                        <th width="5%">#</th>
+                    @endif
                     @foreach($columnObjects as $column_obj)
                         <th {!! $column_obj->buildHtmlAttributes() !!}>
 
@@ -52,7 +62,9 @@
                                 @if($useFilters)
                                     {{ $column_obj->getLabel() }}
                                 @else
-                                    <input type="checkbox" id="grid_view_checkbox_main" class="form-control form-control-sm" @if($paginator->count() == 0) disabled="disabled" @endif />
+                                    <div class="text-center">
+                                        <input type="checkbox" id="grid_view_checkbox_main" class="form-check-input position-static ml-0 ms-0 mt-0" @if($paginator->count() == 0) disabled="disabled" @endif />
+                                    </div>
                                 @endif
 
                             @else
@@ -65,11 +77,15 @@
                 @if ($useFilters)
                     <tr>
                         <form action="{{ $filtersFormAction }}" method="get" id="grid_view_filters_form">
-                            <td></td>
+                            @if($useSerialColumn)
+                                <td></td>
+                            @endif
                             @foreach($columnObjects as $column_obj)
                                 <td>
                                     @if($column_obj instanceof \Itstructure\GridView\Columns\CheckboxColumn)
-                                        <input type="checkbox" id="grid_view_checkbox_main" class="form-control form-control-sm" @if($paginator->count() == 0) disabled="disabled" @endif />
+                                        <div class="text-center">
+                                            <input type="checkbox" id="grid_view_checkbox_main" class="form-check-input position-static ml-0 ms-0 mt-0" @if($paginator->count() == 0) disabled="disabled" @endif />
+                                        </div>
                                     @else
                                         {!! $column_obj->getFilter()->render() !!}
                                     @endif
@@ -84,8 +100,10 @@
             <form action="{{ $rowsFormAction }}" method="post" id="grid_view_rows_form">
                 <tbody>
                     @foreach($paginator->items() as $key => $row)
-                        <tr>
-                            <td>{{ ($paginator->currentPage() - 1) * $paginator->perPage() + $key + 1 }}</td>
+                        <tr{!! $rowAttributes($row) !!}>
+                            @if($useSerialColumn)
+                                <td>{{ ($paginator->currentPage() - 1) * $paginator->perPage() + $key + 1 }}</td>
+                            @endif
                             @foreach($columnObjects as $column_obj)
                                 <td>{!! $column_obj->render($row) !!}</td>
                             @endforeach
@@ -95,13 +113,13 @@
 
                 <tfoot>
                     <tr>
-                        <td colspan="{{ count($columnObjects) + 1 }}">
+                        <td colspan="{{ count($columnObjects) + ($useSerialColumn ? 1 : 0) }}">
                             <div class="mx-1">
-                                <div class="row">
-                                    <div class="col-12 col-lg-8 text-center text-lg-left">
+                                <div class="row mx-0">
+                                    <div class="col-12 px-0 col-lg-8 text-center text-lg-left text-lg-start">
                                         {{ $paginator->render('grid_view::pagination') }}
                                     </div>
-                                    <div class="col-12 col-lg-4 text-center text-lg-right">
+                                    <div class="col-12 px-0 col-lg-4 text-center text-lg-right text-lg-end">
                                         @if ($useFilters)
                                             <button id="grid_view_search_button" type="button" class="btn btn-primary">{{ $searchButtonLabel }}</button>
                                             <button id="grid_view_reset_button" type="button" class="btn btn-warning">{{ $resetButtonLabel }}</button>
@@ -118,21 +136,59 @@
                 <input type="hidden" value="{!! csrf_token() !!}" name="_token">
             </form>
         </table>
+        </div>
     </div>
 </div>
 <script type="text/javascript">
     document.addEventListener("DOMContentLoaded", function() {
-        $('#grid_view_checkbox_main').click(function (event) {
-            $('input[role="grid-view-checkbox-item"]').prop('checked', event.target.checked);
+        // Plain JavaScript, without jQuery: it works with Bootstrap 4 (jQuery is there) and Bootstrap 5 (no jQuery).
+        var mainCheckbox = document.getElementById('grid_view_checkbox_main');
+        if (mainCheckbox) {
+            mainCheckbox.addEventListener('click', function (event) {
+                Array.prototype.forEach.call(document.querySelectorAll('input[role="grid-view-checkbox-item"]'), function (item) {
+                    item.checked = event.target.checked;
+                });
+            });
+        }
+
+        var searchButton = document.getElementById('grid_view_search_button');
+        if (searchButton) {
+            searchButton.addEventListener('click', function () {
+                var form = document.getElementById('grid_view_filters_form');
+                // requestSubmit() fires "submit" event handlers, as jQuery submit() did. Old browsers have only submit().
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    form.submit();
+                }
+            });
+        }
+
+        // Clickable rows ("rowUrl" option). Clicks on links, buttons and form fields inside a row keep their own behavior.
+        Array.prototype.forEach.call(document.querySelectorAll('tr[data-grid-view-row-url]'), function (row) {
+            row.addEventListener('click', function (event) {
+                if (event.target.closest('a, button, input, select, textarea, label')) {
+                    return;
+                }
+                var url = row.getAttribute('data-grid-view-row-url');
+                if (event.ctrlKey || event.metaKey) {
+                    window.open(url, '_blank');
+                } else {
+                    window.location.href = url;
+                }
+            });
         });
 
-        $('#grid_view_search_button').click(function () {
-            $('#grid_view_filters_form').submit();
-        });
-
-        $('#grid_view_reset_button').click(function () {
-            $('input[role="grid-view-filter-item"]').val('');
-            $('select[role="grid-view-filter-item"]').prop('selectedIndex', 0);
-        });
+        var resetButton = document.getElementById('grid_view_reset_button');
+        if (resetButton) {
+            resetButton.addEventListener('click', function () {
+                Array.prototype.forEach.call(document.querySelectorAll('input[role="grid-view-filter-item"]'), function (item) {
+                    item.value = '';
+                });
+                Array.prototype.forEach.call(document.querySelectorAll('select[role="grid-view-filter-item"]'), function (item) {
+                    item.selectedIndex = 0;
+                });
+            });
+        }
     });
 </script>
