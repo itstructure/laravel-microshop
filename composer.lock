@@ -1315,16 +1315,16 @@
         },
         {
             "name": "itstructure/laravel-grid-view",
-            "version": "1.4.0",
+            "version": "1.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/itstructure/laravel-grid-view.git",
-                "reference": "1567ed4753f9724b193dcab7e272986752c44527"
+                "reference": "8ebb3831ea0a40a9e9813606a5d0fd395033bed5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/itstructure/laravel-grid-view/zipball/1567ed4753f9724b193dcab7e272986752c44527",
-                "reference": "1567ed4753f9724b193dcab7e272986752c44527",
+                "url": "https://api.github.com/repos/itstructure/laravel-grid-view/zipball/8ebb3831ea0a40a9e9813606a5d0fd395033bed5",
+                "reference": "8ebb3831ea0a40a9e9813606a5d0fd395033bed5",
                 "shasum": ""
             },
             "require": {
@@ -1368,22 +1368,22 @@
             ],
             "support": {
                 "issues": "https://github.com/itstructure/laravel-grid-view/issues",
-                "source": "https://github.com/itstructure/laravel-grid-view/tree/1.4.0"
+                "source": "https://github.com/itstructure/laravel-grid-view/tree/1.4.2"
             },
-            "time": "2026-11-28T17:11:02+00:00"
+            "time": "2026-12-01T14:25:48+00:00"
         },
         {
             "name": "itstructure/laravel-media-file-uploader",
-            "version": "1.2.1",
+            "version": "1.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/itstructure/laravel-media-file-uploader.git",
-                "reference": "dd3ccdc33d8b707505e8020dab2bfbed90968d7e"
+                "reference": "a35710953c141124a588f18216ce20107b131096"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/itstructure/laravel-media-file-uploader/zipball/dd3ccdc33d8b707505e8020dab2bfbed90968d7e",
-                "reference": "dd3ccdc33d8b707505e8020dab2bfbed90968d7e",
+                "url": "https://api.github.com/repos/itstructure/laravel-media-file-uploader/zipball/a35710953c141124a588f18216ce20107b131096",
+                "reference": "a35710953c141124a588f18216ce20107b131096",
                 "shasum": ""
             },
             "require": {
@@ -1440,22 +1440,22 @@
             ],
             "support": {
                 "issues": "https://github.com/itstructure/laravel-media-file-uploader/issues",
-                "source": "https://github.com/itstructure/laravel-media-file-uploader/tree/1.2.1"
+                "source": "https://github.com/itstructure/laravel-media-file-uploader/tree/1.2.2"
             },
-            "time": "2026-11-30T16:24:04+00:00"
+            "time": "2026-12-01T14:23:52+00:00"
         },
         {
             "name": "itstructure/laravel-rbac",
-            "version": "3.1.0",
+            "version": "3.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/itstructure/laravel-rbac.git",
-                "reference": "36864e8b8e844b55ad857a27fe51ae0cb07ca47f"
+                "reference": "fcebb79c148e1667034bcf553e1f60099a8ed2a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/itstructure/laravel-rbac/zipball/36864e8b8e844b55ad857a27fe51ae0cb07ca47f",
-                "reference": "36864e8b8e844b55ad857a27fe51ae0cb07ca47f",
+                "url": "https://api.github.com/repos/itstructure/laravel-rbac/zipball/fcebb79c148e1667034bcf553e1f60099a8ed2a6",
+                "reference": "fcebb79c148e1667034bcf553e1f60099a8ed2a6",
                 "shasum": ""
             },
             "require": {
@@ -1502,9 +1502,9 @@
             ],
             "support": {
                 "issues": "https://github.com/itstructure/laravel-rbac/issues",
-                "source": "https://github.com/itstructure/laravel-rbac/tree/3.1.0"
+                "source": "https://github.com/itstructure/laravel-rbac/tree/3.1.2"
             },
-            "time": "2026-11-28T15:39:53+00:00"
+            "time": "2026-12-01T14:27:22+00:00"
         },
         {
             "name": "jeroennoten/laravel-adminlte",
